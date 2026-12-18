@@ -1,0 +1,111 @@
+{
+  "seo": {
+    "title": "Whitespring Development | Residential development in Washington, D.C.",
+    "description": "Whitespring Development is a residential real estate developer based in Washington, D.C., building with uncompromising attention to design, materials and workmanship."
+  },
+  "logo": "images/brand/logo-navy.svg",
+  "logoOnDark": "images/brand/logo-white.svg",
+  "logoHorizontal": "images/brand/logo-horizontal-white.svg",
+  "mark": "images/brand/mark-white.svg",
+  "hero": {
+    "title": "The details are the building.",
+    "subtitle": "Residential development, based in Washington, D.C.",
+    "image": "images/hero.jpg",
+    "imageMobile": "images/hero-mobile.jpg",
+    "imageAlt": "A residential building at sunset with the Washington skyline beyond"
+  },
+  "intro": {
+    "lede": "A home is shaped by what goes unnoticed at first: the proportion of a room, the weight of a door, the way the morning light arrives.",
+    "text": "Whitespring Development builds residential buildings that give those details the attention most buildings never receive."
+  },
+  "principles": {
+    "kicker": "What we never compromise on",
+    "items": [
+      {
+        "title": "Design",
+        "text": "Plans drawn for the way people actually live, with proportion and light considered from the first sketch."
+      },
+      {
+        "title": "Materials",
+        "text": "Stone, timber, glass and metal chosen for how they age, not only for how they look on the day of completion."
+      },
+      {
+        "title": "Workmanship",
+        "text": "Built with partners we trust and held to a single standard, down to the last joint and threshold."
+      }
+    ]
+  },
+  "band": {
+    "image": "images/band.jpg",
+    "imageAlt": "Terraced residences with planted gardens at sunset",
+    "text": "We build where the neighborhood already works, and aim to leave it better than we found it."
+  },
+  "approach": {
+    "kicker": "How a project moves through the company",
+    "stages": [
+      {
+        "title": "Identify",
+        "text": "Land chosen first for its neighborhood and its potential."
+      },
+      {
+        "title": "Develop",
+        "text": "Design and approvals led by the specification, not the spreadsheet."
+      },
+      {
+        "title": "Build",
+        "text": "Construction with partners we trust, held to one standard throughout."
+      },
+      {
+        "title": "Complete",
+        "text": "Every building finished as carefully as it was drawn."
+      }
+    ]
+  },
+  "character": {
+    "kicker": "The character we are working toward",
+    "lede": "Stone, timber, glass and light, in proportions that feel right to live in.",
+    "text": "Boutique residential buildings where every material and every detail is chosen, never merely approved.",
+    "images": [
+      {
+        "image": "images/s1.jpg",
+        "alt": "A residential building in timber and stone at sunset"
+      },
+      {
+        "image": "images/s2.jpg",
+        "alt": "A stone and glass residential building on a city street at dusk"
+      },
+      {
+        "image": "images/s3.jpg",
+        "alt": "Residential terraces with balconies and planting at dusk"
+      }
+    ],
+    "note": "Illustrative images showing the character we are working toward."
+  },
+  "about": {
+    "heading": "A new name in Washington.",
+    "image": "images/living.jpg",
+    "imageAlt": "A living room with floor-to-ceiling windows looking toward the Washington Monument",
+    "paragraphs": [
+      {
+        "text": "Whitespring Development is a residential real estate development company based in Washington, D.C., privately held and led by its founder."
+      },
+      {
+        "text": "We start deliberately, with boutique buildings we can shape in every detail, and grow from there, in the capital and in the cities beyond it."
+      },
+      {
+        "text": "Three things we never trade away: the design, the materials and the workmanship."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Land, partnerships and general enquiries.",
+    "image": "images/city.jpg",
+    "email": "serdar@whitespringdev.com",
+    "addressLine1": "1140 3rd Street NE, Suite 200",
+    "addressLine2": "Washington, D.C. 20002",
+    "note": "Bringing us a site? Send the address and the zoning, and we will take it from there."
+  },
+  "footer": {
+    "tagline": "Quietly exceptional."
+  }
+}

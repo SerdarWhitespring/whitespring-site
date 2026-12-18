@@ -1,0 +1,173 @@
+# Site editor (Decap CMS). Sign in at /admin with the GitHub account
+# that owns the repository. Every save becomes a commit, and Netlify
+# publishes the change a minute or so later.
+backend:
+  name: github
+  repo: SerdarWhitespring/whitespring-site
+  branch: main
+
+site_url: https://whitespringdev.com
+media_folder: "images/uploads"
+public_folder: "images/uploads"
+
+collections:
+  - name: "pages"
+    label: "Site content"
+    editor: { preview: false }
+    files:
+      - name: "site"
+        label: "Main page"
+        file: "content/site.json"
+        fields:
+          - label: "Search engines"
+            name: "seo"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Page title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+          - { label: "Logo, navy (for light backgrounds)", name: "logo", widget: "image", required: false, hint: "Full logo in navy. SVG preferred, PNG works too." }
+          - { label: "Logo, white (header and footer)", name: "logoOnDark", widget: "image", hint: "Full logo in white, shown on the navy header and footer." }
+          - { label: "Horizontal logo, white (header when scrolling)", name: "logoHorizontal", widget: "image", hint: "W symbol with the name beside it, in white." }
+          - { label: "W mark, white (header on very small phones)", name: "mark", widget: "image", hint: "The W symbol alone, in white." }
+          - label: "Opening image"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Headline", name: "title", widget: "string" }
+              - { label: "Line under the headline", name: "subtitle", widget: "string" }
+              - { label: "Image (wide screens)", name: "image", widget: "image" }
+              - { label: "Image (phones, portrait)", name: "imageMobile", widget: "image", required: false }
+              - { label: "Image description", name: "imageAlt", widget: "string", required: false }
+          - label: "Introduction"
+            name: "intro"
+            widget: "object"
+            fields:
+              - { label: "Large sentence", name: "lede", widget: "text" }
+              - { label: "Text", name: "text", widget: "text" }
+          - label: "Principles"
+            name: "principles"
+            widget: "object"
+            fields:
+              - { label: "Small heading", name: "kicker", widget: "string" }
+              - label: "Items"
+                name: "items"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+          - label: "Full-width image"
+            name: "band"
+            widget: "object"
+            fields:
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image description", name: "imageAlt", widget: "string", required: false }
+              - { label: "Sentence on the image", name: "text", widget: "text" }
+          - label: "Approach"
+            name: "approach"
+            widget: "object"
+            fields:
+              - { label: "Small heading", name: "kicker", widget: "string" }
+              - label: "Steps"
+                name: "stages"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Text", name: "text", widget: "text" }
+          - label: "Character"
+            name: "character"
+            widget: "object"
+            fields:
+              - { label: "Small heading", name: "kicker", widget: "string" }
+              - { label: "Large sentence", name: "lede", widget: "text" }
+              - { label: "Text", name: "text", widget: "text" }
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                fields:
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Image description", name: "alt", widget: "string", required: false }
+              - { label: "Note under the images", name: "note", widget: "string", required: false }
+          - label: "About"
+            name: "about"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image description", name: "imageAlt", widget: "string", required: false }
+              - label: "Paragraphs"
+                name: "paragraphs"
+                widget: "list"
+                summary: "{{fields.text}}"
+                fields:
+                  - { label: "Text", name: "text", widget: "text" }
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Background image", name: "image", widget: "image" }
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Address line 1", name: "addressLine1", widget: "string" }
+              - { label: "Address line 2", name: "addressLine2", widget: "string" }
+              - { label: "Note", name: "note", widget: "text", required: false }
+          - label: "Footer"
+            name: "footer"
+            widget: "object"
+            fields:
+              - { label: "Tagline", name: "tagline", widget: "string", required: false }
+
+      - name: "projects"
+        label: "Developments"
+        file: "content/projects.json"
+        fields:
+          - { label: "Section heading", name: "heading", widget: "string" }
+          - { label: "Section text", name: "intro", widget: "text", required: false }
+          - label: "Developments"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}} ({{fields.status}})"
+            hint: "The Developments section appears on the site once at least one is added."
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Location", name: "location", widget: "string", required: false }
+              - { label: "Year", name: "year", widget: "string", required: false }
+              - { label: "Status", name: "status", widget: "select", options: ["In planning", "In design", "Under construction", "Completed"], required: false }
+              - { label: "Short description", name: "summary", widget: "text", required: false }
+              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Show on the site", name: "published", widget: "boolean", default: true }
+
+      - name: "team"
+        label: "People"
+        file: "content/team.json"
+        fields:
+          - { label: "Section heading", name: "heading", widget: "string" }
+          - label: "People"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}}, {{fields.title}}"
+            hint: "The People section appears on the site once at least one person is added."
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Title", name: "title", widget: "string", required: false }
+              - { label: "Email", name: "email", widget: "string", required: false }
+              - { label: "Photo", name: "photo", widget: "image", required: false }
+              - { label: "Short bio", name: "bio", widget: "text", required: false }
+
+      - name: "certifications"
+        label: "Licenses and certifications"
+        file: "content/certifications.json"
+        fields:
+          - { label: "Section heading", name: "heading", widget: "string" }
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.name}}"
+            hint: "This section appears on the site once at least one item is added."
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Issued by", name: "issuer", widget: "string", required: false }
+              - { label: "Number", name: "number", widget: "string", required: false }
+              - { label: "Year", name: "year", widget: "string", required: false }
