@@ -54,7 +54,9 @@ p{margin:0}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:var(--ivory);background:var(--navy-deep)}
-.hero-shot{position:absolute;inset:-6% 0;will-change:transform}
+.hero-shot{position:absolute;inset:0}
+/* on landscape screens keep the opening photo close to its own proportions, so it is not stretched */
+@media (min-aspect-ratio:1/1){.hero{min-height:min(100vh,46vw)}}
 .hero-shot picture{display:contents}
 .hero-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 45%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(22,31,56,.92) 0,rgba(22,31,56,.45) 38%,rgba(22,31,56,.08) 68%,rgba(22,31,56,.45) 100%)}
@@ -159,14 +161,14 @@ section{padding:clamp(72px,11vw,148px) var(--gut)}
 
 /* ---------- motion (only with JS and when the visitor allows motion) ---------- */
 @media (prefers-reduced-motion: no-preference){
-  html.js .hero-shot img{transform:scale(1.12)}
+  html.js .hero-shot img{opacity:0}
   html.js .hero h1{clip-path:inset(0 0 110% 0);transform:translateY(28px)}
   html.js .hero-foot{opacity:0;transform:translateY(18px)}
-  html.js body.ready .hero-shot img{transform:scale(1);transition:transform 3s cubic-bezier(.14,.7,.26,1)}
+  html.js body.ready .hero-shot img{opacity:1;transition:opacity 1.6s ease}
   html.js body.ready .hero h1{clip-path:inset(0 0 -15% 0);transform:none;transition:clip-path 1.5s cubic-bezier(.18,.7,.26,1) .25s,transform 1.5s cubic-bezier(.18,.7,.26,1) .25s}
   html.js body.ready .hero-foot{opacity:1;transform:none;transition:opacity 1s ease .95s,transform 1.2s cubic-bezier(.18,.7,.26,1) .95s}
-  html.js .wipe{clip-path:inset(0 0 100% 0);transform:scale(1.08)}
-  html.js .wipe.shown{clip-path:inset(0 0 0 0);transform:scale(1);transition:clip-path 1.5s cubic-bezier(.2,.66,.28,1),transform 2.4s cubic-bezier(.16,.7,.26,1)}
+  html.js .wipe{clip-path:inset(0 0 100% 0)}
+  html.js .wipe.shown{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.2,.66,.28,1)}
   html.js .rise{clip-path:inset(0 0 108% 0);transform:translateY(20px)}
   html.js .rise.shown{clip-path:inset(0 0 -14% 0);transform:none;transition:clip-path 1.05s cubic-bezier(.2,.68,.28,1),transform 1.05s cubic-bezier(.2,.68,.28,1)}
 }

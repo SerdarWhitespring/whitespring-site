@@ -174,7 +174,6 @@
 
   function startMotion() {
     var bar = document.getElementById('bar');
-    var shot = document.querySelector('.hero-shot');
     var waiting = [].slice.call(document.querySelectorAll('.wipe,.rise'));
     var queued = false;
     requestAnimationFrame(function () { document.body.classList.add('ready'); });
@@ -187,7 +186,6 @@
       for (var i = waiting.length - 1; i >= 0; i--) {
         if (waiting[i].getBoundingClientRect().top < vh * 0.92) { waiting[i].classList.add('shown'); waiting.splice(i, 1); }
       }
-      if (shot && y < vh * 1.4) shot.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
     }
     function ask() { if (!queued) { queued = true; requestAnimationFrame(pass); } }
     window.addEventListener('scroll', ask, { passive: true });
