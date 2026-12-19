@@ -15,10 +15,23 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function img(src, alt, cls) {
+  function img(src, alt, cls, sizes) {
     var i = el('img', cls);
-    i.src = src; i.alt = alt || ''; i.loading = 'lazy'; i.decoding = 'async';
+    i.loading = 'lazy'; i.decoding = 'async'; i.alt = alt || '';
+    responsive(i, src, sizes);
+    i.src = src;
     return i;
+  }
+  /* photos under images/photos/ come in several widths (images/photos/sizes.json);
+     the browser picks the smallest one that is sharp on the visitor's screen */
+  var photoSizes = {};
+  function responsive(n, src, sizes) {
+    var m = /^(images\/photos\/[a-z0-9-]+?)-(\d+)\.jpg$/.exec(src || '');
+    var key = m && m[1].split('/').pop();
+    var info = key && photoSizes[key];
+    if (!info) return;
+    n.setAttribute('srcset', info.widths.map(function (w) { return m[1] + '-' + w + '.jpg ' + w + 'w'; }).join(', '));
+    n.setAttribute('sizes', sizes || n.getAttribute('data-sizes') || '100vw');
   }
   function load(name) {
     return fetch('content/' + name + '.json', { cache: 'no-cache' })
@@ -26,8 +39,11 @@
       .catch(function () { return {}; });
   }
 
-  Promise.all([load('site'), load('projects'), load('team'), load('certifications')]).then(function (res) {
+  var sizesFile = fetch('images/photos/sizes.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+  Promise.all([load('site'), load('projects'), load('team'), load('certifications'), sizesFile]).then(function (res) {
     var data = res[0];
+    photoSizes = res[4] || {};
     data.projects = res[1]; data.team = res[2]; data.certifications = res[3];
 
     if (data.seo) {
@@ -42,10 +58,11 @@
       if (v) n.textContent = v; else n.hidden = true;
     });
     document.querySelectorAll('[data-bind-src]').forEach(function (n) {
-      var v = get(data, n.getAttribute('data-bind-src')); if (v) n.src = v;
+      var v = get(data, n.getAttribute('data-bind-src')); if (v) { responsive(n, v); n.src = v; }
     });
     document.querySelectorAll('[data-bind-srcset]').forEach(function (n) {
-      var v = get(data, n.getAttribute('data-bind-srcset')); if (v) n.srcset = v; else n.remove();
+      var v = get(data, n.getAttribute('data-bind-srcset'));
+      if (v) { n.srcset = v; responsive(n, v); } else n.remove();
     });
     document.querySelectorAll('[data-bind-alt]').forEach(function (n) {
       n.alt = get(data, n.getAttribute('data-bind-alt')) || '';
@@ -80,11 +97,22 @@
 
     /* character images */
     var trio = document.getElementById('trio');
-    ((data.character || {}).images || []).forEach(function (p) {
+    var charImgs = (data.character || {}).images || [];
+    charImgs.forEach(function (p) {
       var f = el('figure');
-      f.appendChild(img(p.image, p.alt, 'wipe'));
+      f.appendChild(img(p.image, p.alt, 'wipe', '(max-width:700px) 100vw, ' + Math.round(100 / Math.max(1, charImgs.length)) + 'vw'));
       trio.appendChild(f);
     });
+
+    /* interiors */
+    var duo = document.getElementById('interiorImgs');
+    var inImgs = (data.interiors || {}).images || [];
+    inImgs.forEach(function (p) {
+      var f = el('figure');
+      f.appendChild(img(p.image, p.alt, 'wipe', '(max-width:700px) 100vw, 50vw'));
+      duo.appendChild(f);
+    });
+    if (!inImgs.length) document.getElementById('interiors').hidden = true;
 
     /* about paragraphs */
     var about = document.getElementById('aboutText');
@@ -98,7 +126,7 @@
       var list = document.getElementById('projectList');
       projects.forEach(function (p) {
         var a = el('article', 'pj');
-        if (p.image) { var f = el('figure'); f.appendChild(img(p.image, p.name, 'wipe')); a.appendChild(f); }
+        if (p.image) { var f = el('figure'); f.appendChild(img(p.image, p.name, 'wipe', '100vw')); a.appendChild(f); }
         var m = el('div', 'pj-meta');
         var t = el('div');
         t.appendChild(el('h3', 'rise', p.name));

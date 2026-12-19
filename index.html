@@ -35,8 +35,8 @@
   <section class="hero" id="hero">
     <div class="hero-shot">
       <picture>
-        <source media="(max-aspect-ratio: 1/1)" data-bind-srcset="hero.imageMobile">
-        <img data-bind-src="hero.image" data-bind-alt="hero.imageAlt" alt="">
+        <source media="(max-aspect-ratio: 1/1)" data-sizes="100vw" data-bind-srcset="hero.imageMobile">
+        <img data-sizes="100vw" data-bind-src="hero.image" data-bind-alt="hero.imageAlt" alt="">
       </picture>
     </div>
     <div class="hero-in">
@@ -60,7 +60,7 @@
   </section>
 
   <section class="band">
-    <img class="wipe" loading="lazy" data-bind-src="band.image" data-bind-alt="band.imageAlt" alt="">
+    <img class="wipe" loading="lazy" data-sizes="100vw" data-bind-src="band.image" data-bind-alt="band.imageAlt" alt="">
     <div class="band-in"><p class="rise" data-bind="band.text"></p></div>
   </section>
 
@@ -81,6 +81,16 @@
     </div>
   </section>
 
+  <section class="interiors light alt" id="interiors" data-nav="Interiors">
+    <div class="wrap">
+      <p class="kicker rise" data-bind="interiors.kicker"></p>
+      <p class="lede rise" data-bind="interiors.lede"></p>
+      <p class="sub rise" data-bind="interiors.text"></p>
+      <div class="duo" id="interiorImgs"></div>
+      <p class="note" data-bind="interiors.note"></p>
+    </div>
+  </section>
+
   <section class="projects light" id="projects" data-nav="Developments" hidden>
     <div class="wrap">
       <p class="kicker rise" data-bind="projects.heading"></p>
@@ -91,7 +101,7 @@
 
   <section class="about dark" id="about" data-nav="About">
     <div class="wrap split">
-      <div class="shotbox"><img class="wipe" loading="lazy" data-bind-src="about.image" data-bind-alt="about.imageAlt" alt=""></div>
+      <div class="shotbox"><img class="wipe" loading="lazy" data-sizes="(max-width:860px) 100vw, 50vw" data-bind-src="about.image" data-bind-alt="about.imageAlt" alt=""></div>
       <div class="split-copy">
         <h2 class="rise" data-bind="about.heading"></h2>
         <div id="aboutText"></div>
@@ -114,7 +124,7 @@
   </section>
 
   <section class="contact" id="contact" data-nav="Contact">
-    <img class="wipe" loading="lazy" data-bind-src="contact.image" alt="">
+    <img class="wipe" loading="lazy" data-sizes="100vw" data-bind-src="contact.image" alt="">
     <div class="wrap contact-in">
       <h2 class="rise" data-bind="contact.heading"></h2>
       <dl class="cols">

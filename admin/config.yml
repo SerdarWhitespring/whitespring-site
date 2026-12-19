@@ -90,6 +90,20 @@ collections:
                   - { label: "Image", name: "image", widget: "image" }
                   - { label: "Image description", name: "alt", widget: "string", required: false }
               - { label: "Note under the images", name: "note", widget: "string", required: false }
+          - label: "Interiors"
+            name: "interiors"
+            widget: "object"
+            fields:
+              - { label: "Small heading", name: "kicker", widget: "string" }
+              - { label: "Large sentence", name: "lede", widget: "text" }
+              - { label: "Text", name: "text", widget: "text" }
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                fields:
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Image description", name: "alt", widget: "string", required: false }
+              - { label: "Note under the images", name: "note", widget: "string", required: false }
           - label: "About"
             name: "about"
             widget: "object"
