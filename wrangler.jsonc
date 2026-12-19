@@ -1,0 +1,8 @@
+// Cloudflare deploy settings: serve this repository as a static website.
+{
+  "name": "whitespring-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
