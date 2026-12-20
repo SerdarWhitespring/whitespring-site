@@ -8,3 +8,4 @@ wrangler.toml
 netlify.toml
 README.md
 .wrangler
+worker

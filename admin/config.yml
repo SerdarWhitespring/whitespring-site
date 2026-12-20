@@ -1,10 +1,13 @@
 # Site editor (Decap CMS). Sign in at /admin with the GitHub account
-# that owns the repository. Every save becomes a commit, and Netlify
+# that owns the repository. Every save becomes a commit, and Cloudflare
 # publishes the change a minute or so later.
+# Sign-in goes through /api/auth (worker/index.js) on Cloudflare.
 backend:
   name: github
   repo: SerdarWhitespring/whitespring-site
   branch: main
+  base_url: https://whitespringdev.com
+  auth_endpoint: api/auth
 
 site_url: https://whitespringdev.com
 media_folder: "images/uploads"
